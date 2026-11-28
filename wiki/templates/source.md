@@ -7,7 +7,16 @@ author: "Author Name"
 date: YYYY-MM-DD
 tags: [tag-one, tag-two]
 created: YYYY-MM-DD
-timestamp: YYYY-MM-DD
+generated: { by: <tool>/<model>, at: YYYY-MM-DDTHH:MM:SSZ }
+status: stable
+# Optional: the raw source is cited through `resource`, not `sources`. Add a
+# `sources` entry only when this page quotes material *other* than the raw file
+# (OKF §5.1), then key footnote attributions to that entry's `id`:
+#   sources:
+#     - id: secondary-doc
+#       resource: https://example.com/secondary
+#       title: Secondary document
+#   ...and in the body: some claim.[^secondary-doc]
 ---
 
 # Summary

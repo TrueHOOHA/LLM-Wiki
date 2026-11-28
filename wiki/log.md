@@ -1,6 +1,13 @@
 # Directory Update Log
 
-> Append-only history of all operations (OKF §7). Newest first. Each entry is a date group with prose bullets.
+> Append-only history of all operations (OKF §9). Newest first. Each entry is a date group with prose bullets.
+
+## 2026-11-28
+
+* **Migration**: Migrated the bundle from OKF v0.1 conventions to v0.2. `okf_version` bumped to `"0.2"`; provenance moved from body `# Citations` lists into frontmatter `sources` with per-claim footnotes keyed to `sources[].id`; `timestamp` replaced by `generated: { by, at }` under the actor convention (`human:` / `process:` / `<tool>/<model>`), with `status`, `verified`, and `stale_after` now available as optional trust and lifecycle keys.
+* **Pages touched**: `wiki/index.md` (version), `wiki/templates/{entity,concept,source,synthesis}.md`, `AGENTS.md` (§ OKF Conformance, § Frontmatter Contract, § Page Types & Conventions, § Provenance and Attribution, § Update Rules for Special Files, § Schema Evolution), `.agents/skills/llm-wiki-{ingest,query,lint}/SKILL.md`.
+* **Notes**: No content pages existed (0 entities, 0 concepts, 0 sources, 0 syntheses), so the migration touched the schema, the templates, and the enforcing skills only — nothing to re-file. Stale OKF section numbers across `AGENTS.md` and the skills were corrected at the same time (conformance §9→§11, index §6→§8, log §7→§9, cross-linking §5→§6, citations §8→§5.1). Source pages keep citing their raw material through `resource`, so they carry no `sources` list; entity, concept, and synthesis pages carry one entry per ingested source, and `source_count` must equal the number of internal `/sources/*.md` entries. All four templates were verified parseable YAML after the change.
+* **Open questions**: None.
 
 ## 2026-07-16
 

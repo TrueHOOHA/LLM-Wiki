@@ -5,13 +5,22 @@ description: One-line summary.
 aliases: ["Alternative Name", "Abbreviation"]
 tags: [tag-one, tag-two]
 created: YYYY-MM-DD
-timestamp: YYYY-MM-DD
+generated: { by: <tool>/<model>, at: YYYY-MM-DDTHH:MM:SSZ }
+status: stable
 source_count: 1
+sources:
+  - id: source-slug
+    resource: /sources/source-slug.md
+    title: Source Title
+# Optional trust / lifecycle keys (OKF §5.2–§5.5) — add when they apply:
+#   verified: { by: human:<operator>, at: YYYY-MM-DDTHH:MM:SSZ }
+#   stale_after: YYYY-MM-DDTHH:MM:SSZ
 ---
 
 # Identity
 
-One concise paragraph describing what this entity is.
+One concise paragraph describing what this entity is, with per-claim
+attribution where it matters.[^source-slug]
 
 # Aliases
 
@@ -22,10 +31,6 @@ One concise paragraph describing what this entity is.
 
 * attribute — value
 
-# Citations
-
-[1] [[source-slug|Source Title]] — brief context.
-
 # Related
 
 * [[related-entity|Related Entity]]
@@ -34,3 +39,5 @@ One concise paragraph describing what this entity is.
 # Open Questions
 
 * Uncertainty or gap about this entity.
+
+[^source-slug]: Source Title
