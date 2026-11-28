@@ -2,7 +2,7 @@
 
 # LLM Wiki
 
-A personal knowledge base maintained by LLM agents, following the pattern described in [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md). The `wiki/` tree is an [Open Knowledge Format (OKF)](./SPEC.md) **v0.2** bundle root; the bundle itself still declares `okf_version: "0.1"` (see [The Spec](#the-spec)).
+A personal knowledge base maintained by LLM agents, following the pattern described in [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md). The `wiki/` tree conforms to the [Open Knowledge Format (OKF)](./SPEC.md) v0.2.
 
 **The core metaphor:** Obsidian is the IDE. The LLM is the programmer. The wiki is the codebase. You browse the results in real time — following links, checking the graph view, reading updated pages. The LLM does all the grunt work: summarizing, cross-referencing, filing, and bookkeeping.
 
@@ -81,9 +81,9 @@ LLM-Wiki/
 
 ## The Spec
 
-The `wiki/` tree is an [Open Knowledge Format (OKF)](./SPEC.md) bundle. `SPEC.md` is the OKF specification itself, and `wiki/` is the bundle root — every `.md` under it that is not a reserved filename (`index.md`, `log.md`) is an OKF *concept document*.
+The `wiki/` tree is an [Open Knowledge Format (OKF)](./SPEC.md) v0.2 bundle. `SPEC.md` is the OKF specification itself, and `wiki/` is the bundle root — every `.md` under it that is not a reserved filename (`index.md`, `log.md`) is an OKF *concept document*.
 
-**Version status.** The vendored spec is **OKF v0.2**, but this bundle declares `okf_version: "0.1"` and its pages still use the v0.1 field shape (`timestamp`, body `# Citations`). That is deliberate, not drift: v0.2 is additive except for two superseded fields, and it explicitly keeps a v0.1 bundle consumable through fallbacks ([SPEC.md §13](./SPEC.md#13-changes-from-v01)). Adopting v0.2's `sources` / `generated` / `verified` / `stale_after` means migrating every page and the templates together — a separate change, not a version-string bump.
+**Where the rules live.** `SPEC.md` defines the format: bundle layout, frontmatter fields, provenance and trust keys (`sources`, `generated`, `verified`, `status`, `stale_after`), cross-linking, index and log files, and attested computations. `AGENTS.md` defines this project's conventions on top of it — file naming, page anatomy, and the bookkeeping every operation must perform. When the two appear to disagree, the spec wins.
 
 **Upstream.** Upstream is [GoogleCloudPlatform/knowledge-catalog · `okf/SPEC.md`](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md). The copy here is vendored rather than linked, so the spec text is searchable and readable in this repo. To pull a newer upstream revision:
 

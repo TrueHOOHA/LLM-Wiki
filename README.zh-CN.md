@@ -2,7 +2,7 @@
 
 # LLM Wiki
 
-一个由 LLM 代理维护的个人知识库，遵循 [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md) 中描述的模式。`wiki/` 目录是一个 [开放知识格式 (OKF)](./SPEC.md) **v0.2** bundle 根目录；但 bundle 自身仍声明 `okf_version: "0.1"`（见[关于规范](#关于规范)）。
+一个由 LLM 代理维护的个人知识库，遵循 [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md) 中描述的模式。`wiki/` 目录遵循[开放知识格式 (OKF)](./SPEC.md) v0.2。
 
 **核心隐喻：** Obsidian 是 IDE，LLM 是程序员，Wiki 是代码库。你可以实时浏览结果——跟随链接、查看图谱视图、阅读更新的页面。LLM 完成所有繁琐的工作：总结、交叉引用、归档和记录。
 
@@ -81,9 +81,9 @@ LLM-Wiki/
 
 ## 关于规范
 
-`wiki/` 目录是一个[开放知识格式 (OKF)](./SPEC.md) bundle。`SPEC.md` 就是 OKF 规范本身，`wiki/` 是 bundle 根目录——其中除保留文件名（`index.md`、`log.md`）以外的每个 `.md` 都是 OKF *概念文档*。
+`wiki/` 目录是一个[开放知识格式 (OKF)](./SPEC.md) v0.2 bundle。`SPEC.md` 就是 OKF 规范本身，`wiki/` 是 bundle 根目录——其中除保留文件名（`index.md`、`log.md`）以外的每个 `.md` 都是 OKF *概念文档*。
 
-**版本状态。** 随仓库携带的规范是 **OKF v0.2**，但本 bundle 声明 `okf_version: "0.1"`，页面也仍在用 v0.1 的字段写法（`timestamp`、正文 `# Citations`）。这是有意的，不是漂移：v0.2 除两个被取代的字段外均为增量，并明确通过 fallback 保持 v0.1 bundle 可消费（[SPEC.md §13](./SPEC.md#13-changes-from-v01)）。要采用 v0.2 的 `sources` / `generated` / `verified` / `stale_after`，需要连同模板把所有页面一起迁移——这是独立的一次变更，而不是改个版本号。
+**规则在哪里。** `SPEC.md` 定义格式本身：bundle 布局、frontmatter 字段、溯源与信任字段（`sources`、`generated`、`verified`、`status`、`stale_after`）、交叉链接、索引与日志文件、attested computations。`AGENTS.md` 在其之上定义本项目的约定——文件命名、页面结构，以及每次操作必须完成的记录工作。两者看起来冲突时，以规范为准。
 
 **上游。** 上游为 [GoogleCloudPlatform/knowledge-catalog · `okf/SPEC.md`](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)。此处的副本是 vendored 而非链接，以保证规范正文在本仓库内可搜索、可阅读。拉取更新的上游版本：
 
