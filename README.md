@@ -2,7 +2,7 @@
 
 # LLM Wiki
 
-A personal knowledge base maintained by LLM agents, following the pattern described in [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md). The `wiki/` tree conforms to the [Open Knowledge Format (OKF)](./SPEC.md) v0.1.
+A personal knowledge base maintained by LLM agents, following the pattern described in [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md). The `wiki/` tree is an [Open Knowledge Format (OKF)](./SPEC.md) **v0.2** bundle root; the bundle itself still declares `okf_version: "0.1"` (see [The Spec](#the-spec)).
 
 **The core metaphor:** Obsidian is the IDE. The LLM is the programmer. The wiki is the codebase. You browse the results in real time — following links, checking the graph view, reading updated pages. The LLM does all the grunt work: summarizing, cross-referencing, filing, and bookkeeping.
 
@@ -55,7 +55,7 @@ The agent will:
 ```
 LLM-Wiki/
 ├── AGENTS.md          # Schema and conventions (the "system prompt")
-├── SPEC.md            # Open Knowledge Format (OKF) v0.1 spec the wiki conforms to.
+├── SPEC.md            # Open Knowledge Format (OKF) v0.2 spec (vendored copy, see "The Spec")
 ├── README.md          # This file (English)
 ├── README.zh-CN.md    # Chinese quickstart
 ├── LICENSE            # Project license
@@ -77,6 +77,21 @@ LLM-Wiki/
         ├── llm-wiki-ingest/   # Ingest workflow skill
         ├── llm-wiki-query/    # Query workflow skill
         └── llm-wiki-lint/     # Lint workflow skill
+```
+
+## The Spec
+
+The `wiki/` tree is an [Open Knowledge Format (OKF)](./SPEC.md) bundle. `SPEC.md` is the OKF specification itself, and `wiki/` is the bundle root — every `.md` under it that is not a reserved filename (`index.md`, `log.md`) is an OKF *concept document*.
+
+**Version status.** The vendored spec is **OKF v0.2**, but this bundle declares `okf_version: "0.1"` and its pages still use the v0.1 field shape (`timestamp`, body `# Citations`). That is deliberate, not drift: v0.2 is additive except for two superseded fields, and it explicitly keeps a v0.1 bundle consumable through fallbacks ([SPEC.md §13](./SPEC.md#13-changes-from-v01)). Adopting v0.2's `sources` / `generated` / `verified` / `stale_after` means migrating every page and the templates together — a separate change, not a version-string bump.
+
+**Upstream.** Upstream is [GoogleCloudPlatform/knowledge-catalog · `okf/SPEC.md`](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md). The copy here is vendored rather than linked, so the spec text is searchable and readable in this repo. To pull a newer upstream revision:
+
+```bash
+curl -sS --ssl-no-revoke -o /tmp/SPEC.up.md \
+  https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/SPEC.md
+diff -u SPEC.md /tmp/SPEC.up.md   # review first
+cp /tmp/SPEC.up.md SPEC.md        # then adopt it
 ```
 
 ## Workflows

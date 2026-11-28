@@ -2,7 +2,7 @@
 
 # LLM Wiki
 
-一个由 LLM 代理维护的个人知识库，遵循 [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md) 中描述的模式。`wiki/` 目录遵循 [开放知识格式 (OKF)](./SPEC.md) v0.1。
+一个由 LLM 代理维护的个人知识库，遵循 [Karpathy's LLM Wiki](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw/ac46de1ad27f92b28ac95459c782c07f6b8c964a/llm-wiki.md) 中描述的模式。`wiki/` 目录是一个 [开放知识格式 (OKF)](./SPEC.md) **v0.2** bundle 根目录；但 bundle 自身仍声明 `okf_version: "0.1"`（见[关于规范](#关于规范)）。
 
 **核心隐喻：** Obsidian 是 IDE，LLM 是程序员，Wiki 是代码库。你可以实时浏览结果——跟随链接、查看图谱视图、阅读更新的页面。LLM 完成所有繁琐的工作：总结、交叉引用、归档和记录。
 
@@ -55,7 +55,7 @@
 ```
 LLM-Wiki/
 ├── AGENTS.md          # 模式和约定（"系统提示"）
-├── SPEC.md            # 开放知识格式 (OKF) v0.1 规范，Wiki 遵循此规范。
+├── SPEC.md            # 开放知识格式 (OKF) v0.2 规范（vendored 副本，见“关于规范”）
 ├── README.md          # 英文说明文件
 ├── README.zh-CN.md    # 本文件（中文）
 ├── LICENSE            # 项目许可证
@@ -77,6 +77,21 @@ LLM-Wiki/
         ├── llm-wiki-ingest/   # 摄入工作流技能
         ├── llm-wiki-query/    # 查询工作流技能
         └── llm-wiki-lint/     # 清理工作流技能
+```
+
+## 关于规范
+
+`wiki/` 目录是一个[开放知识格式 (OKF)](./SPEC.md) bundle。`SPEC.md` 就是 OKF 规范本身，`wiki/` 是 bundle 根目录——其中除保留文件名（`index.md`、`log.md`）以外的每个 `.md` 都是 OKF *概念文档*。
+
+**版本状态。** 随仓库携带的规范是 **OKF v0.2**，但本 bundle 声明 `okf_version: "0.1"`，页面也仍在用 v0.1 的字段写法（`timestamp`、正文 `# Citations`）。这是有意的，不是漂移：v0.2 除两个被取代的字段外均为增量，并明确通过 fallback 保持 v0.1 bundle 可消费（[SPEC.md §13](./SPEC.md#13-changes-from-v01)）。要采用 v0.2 的 `sources` / `generated` / `verified` / `stale_after`，需要连同模板把所有页面一起迁移——这是独立的一次变更，而不是改个版本号。
+
+**上游。** 上游为 [GoogleCloudPlatform/knowledge-catalog · `okf/SPEC.md`](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)。此处的副本是 vendored 而非链接，以保证规范正文在本仓库内可搜索、可阅读。拉取更新的上游版本：
+
+```bash
+curl -sS --ssl-no-revoke -o /tmp/SPEC.up.md \
+  https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/SPEC.md
+diff -u SPEC.md /tmp/SPEC.up.md   # 先看差异
+cp /tmp/SPEC.up.md SPEC.md        # 再采用
 ```
 
 ## 工作流
